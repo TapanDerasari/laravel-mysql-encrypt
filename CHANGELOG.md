@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [v3.0.1] - 2026-12-22
+
+### Security
+- `orderByEncrypted` and `orderByEncryptedSort` now accept only `asc` or `desc` (any case; empty means `asc`) and throw `InvalidArgumentException` for anything else. Previously the direction went into the SQL unchecked
+- Column names passed to the encrypted where, like and order scopes, their helpers and the validators can no longer inject SQL. Ordinary column names produce the same SQL as before; to pass an expression, wrap it in `DB::raw()`
+
+### Changed
+- `select *` queries on encryptable models look up the table's columns once per request or queued job instead of on every query. Lookups are not cached while migrations run. After changing a table outside a migration, call `app(\TapanDerasari\MysqlEncrypt\Support\ColumnListing::class)->flush()`
+
+---
+
 ## [v3.0.0] - 2026-03-18
 
 ### Changed

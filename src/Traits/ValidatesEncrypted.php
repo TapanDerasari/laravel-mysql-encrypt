@@ -24,7 +24,7 @@ trait ValidatesEncrypted
 
             $this->requireTableExists($parameters[0]);
 
-            $field = isset($parameters[1]) ? $parameters[1] : $attribute;
+            $field = str_replace('`', '``', isset($parameters[1]) ? $parameters[1] : $attribute);
             $ignore = isset($parameters[2]) ? $parameters[2] : null;
 
             $key = DB::getPdo()->quote(config('mysql-encrypt.key'));
@@ -47,7 +47,7 @@ trait ValidatesEncrypted
 
             $this->requireTableExists($parameters[0]);
 
-            $field = isset($parameters[1]) ? $parameters[1] : $attribute;
+            $field = str_replace('`', '``', isset($parameters[1]) ? $parameters[1] : $attribute);
 
             $key = DB::getPdo()->quote(config('mysql-encrypt.key'));
             $items = DB::select(

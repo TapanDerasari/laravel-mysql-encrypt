@@ -5,7 +5,7 @@ namespace TapanDerasari\MysqlEncrypt\Scopes;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Scope;
-use Illuminate\Support\Facades\Schema;
+use TapanDerasari\MysqlEncrypt\Support\ColumnListing;
 
 class DecryptSelectScope implements Scope
 {
@@ -23,7 +23,7 @@ class DecryptSelectScope implements Scope
         $encryptable = $model->encryptable();
 
         if (empty($columns) || $columns === ['*'] || $columns === '*') {
-            $columns = Schema::getColumnListing($model->getTable());
+            $columns = app(ColumnListing::class)->get($model->getTable());
         }
 
         $select = collect($columns)->map(function ($column) use ($encryptable) {
