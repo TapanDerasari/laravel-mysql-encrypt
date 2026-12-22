@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-## [Unreleased]
+## [v3.0.1] - 2026-12-22
 
 ### Security
 - `orderByEncrypted` and `orderByEncryptedSort` now accept only `asc` or `desc` (any case; empty means `asc`) and throw `InvalidArgumentException` for anything else. Previously the direction went into the SQL unchecked
